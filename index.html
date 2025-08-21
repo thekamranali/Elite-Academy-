@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elite Academy </title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="elite.png" />
+
+    <style>
+        :root {
+            --bg: #070814;
+            --bg-2: #0b0d1f;
+            --glass: hsla(0, 0%, 100%, .08);
+            --txt: #eef3ff;
+            --muted: #b6c0e0;
+            --acc-1: #6ae3ff;
+            --acc-2: #7c5cff;
+            --acc-3: #30ffa7;
+            --shadow: 0 10px 40px rgba(0, 0, 0, .5);
+            --radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 800px at 80% -10%, rgba(124, 92, 255, .35), transparent 60%),
+                radial-gradient(900px 700px at -10% 120%, rgba(48, 255, 167, .18), transparent 60%),
+                var(--bg);
+            color: var(--txt);
+            font: 16px/1.6 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        /* Floating aurora blobs */
+        .blob {
+            position: fixed;
+            pointer-events: none;
+            filter: blur(60px);
+            opacity: .6;
+            z-index: -1;
+        }
+
+        .blob.b1 {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, var(--acc-2), transparent 60%);
+            top: 8%;
+            left: -6%;
+            animation: float 14s ease-in-out infinite;
+        }
+
+        .blob.b2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--acc-3), transparent 60%);
+            bottom: -10%;
+            right: -6%;
+            animation: float 18s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0)
+            }
+
+            50% {
+                transform: translateY(-30px) translateX(20px)
+            }
+        }
+
+        /* Header */
+        .wrap {
+            width: min(1200px, 92vw);
+            margin: 0 auto
+        }
+
+        header {
+            position: fixed;
+            inset: 0 0 auto 0;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            backdrop-filter: blur(16px);
+            background: linear-gradient(180deg, rgba(11, 13, 31, .55), rgba(11, 13, 31, .25));
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: .3px;
+            font-size: 20px
+        }
+
+        .brand i {
+            font-size: 26px;
+            color: var(--acc-1)
+        }
+
+        .links {
+            display: flex;
+            gap: 22px;
+            align-items: center
+        }
+
+        .links a {
+            color: var(--muted);
+            font-weight: 600;
+            opacity: .9
+        }
+
+        .links a:hover {
+            color: var(--txt)
+        }
+
+        .cta {
+            padding: 10px 16px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--acc-1), var(--acc-2));
+            color: #0b0d1f;
+            font-weight: 800;
+            box-shadow: 0 8px 24px rgba(122, 92, 255, .35);
+            border: none
+        }
+
+        .cta:hover {
+            transform: translateY(-1px);
+            filter: saturate(1.1)
+        }
+
+        /* Hero */
+        .hero {
+            padding-top: 120px;
+            padding-bottom: 60px;
+            position: relative
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 32px;
+            align-items: center
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .06);
+            color: var(--acc-1);
+            font-weight: 700;
+            letter-spacing: .2px
+        }
+
+        h1 {
+            font-size: clamp(36px, 5.2vw, 64px);
+            line-height: 1.05;
+            margin: 16px 0 14px;
+            letter-spacing: -.6px
+        }
+
+        .lead {
+            color: var(--muted);
+            font-size: clamp(16px, 1.6vw, 19px)
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 14px;
+            margin-top: 22px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .btn-primary {
+            padding: 14px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--acc-2), var(--acc-1));
+            color: #0b0d1f;
+            font-weight: 800;
+            border: none;
+            box-shadow: 0 10px 30px rgba(106, 227, 255, .25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px)
+        }
+
+        .btn-ghost {
+            padding: 13px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            background: transparent;
+            color: var(--txt);
+            font-weight: 700
+        }
+
+        .mock {
+            position: relative;
+            aspect-ratio: 16/11;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: linear-gradient(160deg, rgba(106, 227, 255, .08), rgba(124, 92, 255, .12));
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: var(--shadow)
+        }
+
+        .mock img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(1.05) contrast(1.02)
+        }
+
+        .glow {
+            position: absolute;
+            inset: auto -20% -20% -20%;
+            height: 40%;
+            background: radial-gradient(60% 120% at 50% 0%, rgba(106, 227, 255, .25), transparent 70%);
+        }
+
+        .stats {
+            display: flex;
+            gap: 18px;
+            margin-top: 18px;
+            flex-wrap: wrap
+        }
+
+        .stat {
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .08);
+            font-weight: 700
+        }
+
+        /* Features */
+        .section {
+            padding: 80px 0
+        }
+
+        .section h2 {
+            font-size: clamp(28px, 3.6vw, 44px);
+            margin: 0 0 14px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px
+        }
+
+        .card {
+            padding: 22px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .03));
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: var(--shadow);
+            transition: transform .25s
+        }
+
+        .card:hover {
+            transform: translateY(-4px)
+        }
+
+        .card i {
+            font-size: 22px;
+            color: var(--acc-3)
+        }
+
+        .card h3 {
+            margin: 12px 0 6px
+        }
+
+        .card p {
+            color: var(--muted);
+            margin: 0
+        }
+
+        /* Form */
+        .form-wrap {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 24px;
+            align-items: stretch
+        }
+
+        .form-side {
+            padding: 26px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .03));
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: var(--shadow)
+        }
+
+        .form-side h3 {
+            margin: 0 0 8px
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(124, 92, 255, .2);
+            color: #e8e3ff;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 700
+        }
+
+        form {
+            display: grid;
+            gap: 14px
+        }
+
+        label {
+            font-weight: 700;
+            font-size: 14px;
+            color: #dbe6ff
+        }
+
+        .control {
+            position: relative
+        }
+
+        .input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 14px;
+            border-radius: 14px;
+            background: #0b0d1f;
+            color: var(--txt);
+            border: 1px solid rgba(255, 255, 255, .12);
+            outline: none;
+            transition: border .2s, box-shadow .2s
+        }
+
+        .input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--acc-1);
+            box-shadow: 0 0 0 4px rgba(106, 227, 255, .12)
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .submit {
+            margin-top: 6px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--acc-1), var(--acc-2));
+            color: #071021;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 12px 38px rgba(124, 92, 255, .35)
+        }
+
+        .submit:hover {
+            transform: translateY(-2px)
+        }
+
+        .note {
+            font-size: 12px;
+            color: #93a0c8
+        }
+
+        /* Footer */
+        footer {
+            padding: 34px 0;
+            color: #96a4d0;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            background: rgba(0, 0, 0, .15)
+        }
+
+        /* Responsive */
+        @media (max-width: 1020px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 24px
+            }
+
+            .form-wrap {
+                grid-template-columns: 1fr
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                height: auto;
+                padding: 10px 0
+            }
+
+            .links {
+                display: none
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .row {
+                grid-template-columns: 1fr
+            }
+
+            .wrap {
+                width: 92vw
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="wrap nav">
+            <a class="brand" href="#top"><i class="ri-graduation-cap-line"></i> Elite Academy</a>
+            <nav class="links">
+                <a href="#programs">Programs</a>
+                <a href="#enroll">Enroll</a>
+                <a href="#contact">Contact</a>
+                <button class="cta"
+                    onclick="document.getElementById('enroll').scrollIntoView({behavior:'smooth'})">Apply Now</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+        <div class="wrap hero-grid">
+            <div>
+                <span class="eyebrow"><i class="ri-sparkling-line"></i> Learn • Earn • Grow</span>
+                <h1>Become Job‑Ready in <span
+                        style="background:linear-gradient(90deg,var(--acc-1),var(--acc-2)); -webkit-background-clip:text; background-clip:text; color:transparent">E‑Commerce</span>
+                    & Digital Skills</h1>
+                <p class="lead">Hands‑on training for Amazon, eBay, Walmart, Shopify, TikTok Shop, Network Marketing,
+                    Digital Marketing & Freelancing — designed for real‑world results.</p>
+                <div class="hero-cta">
+                    <button class="btn-primary"
+                        onclick="document.getElementById('enroll').scrollIntoView({behavior:'smooth'})"><i
+                            class="ri-flashlight-line"></i> Enroll Now</button>
+                    <a class="btn-ghost" href="#programs"><i class="ri-eye-line"></i> Explore Programs</a>
+                </div>
+                <div class="stats">
+                    <div class="stat"><i class="ri-user-smile-line"></i> 1‑on‑1 Guidance</div>
+                    <div class="stat"><i class="ri-timer-flash-line"></i> Fast‑Track Syllabus</div>
+                    <div class="stat"><i class="ri-shield-star-line"></i> Job Support</div>
+                </div>
+            </div>
+            <div class="mock" aria-label="Showcase Image">
+                <!-- Replace the image src with your own hero image -->
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop"
+                    alt="Learning & E‑commerce" />
+                <div class="glow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs / Features -->
+    <section class="section" id="programs">
+        <div class="wrap">
+            <h2>Programs Included</h2>
+            <p class="lead" style="margin:0 0 20px">Select the track you want — or enroll once and get access to all.
+            </p>
+            <div class="grid">
+                <div class="card"><i class="ri-amazon-line"></i>
+                    <h3>Amazon</h3>
+                    <p>Private Label, Wholesale & FBA fundamentals.</p>
+                </div>
+                <div class="card"><i class="ri-shopping-cart-2-line"></i>
+                    <h3>eBay</h3>
+                    <p>Product research, listing, policies & scaling.</p>
+                </div>
+                <div class="card"><i class="ri-store-2-line"></i>
+                    <h3>Walmart</h3>
+                    <p>WFS, listing optimization & operations.</p>
+                </div>
+                <div class="card"><i class="ri-shopping-bag-4-line"></i>
+                    <h3>Shopify</h3>
+                    <p>Theme, apps, payments, CRO & fulfillment.</p>
+                </div>
+                <div class="card"><i class="ri-tiktok-line"></i>
+                    <h3>TikTok Shop</h3>
+                    <p>Catalog sync, live, affiliates & promotions.</p>
+                </div>
+                <div class="card"><i class="ri-team-line"></i>
+                    <h3>Network Marketing</h3>
+                    <p>Ethical prospecting, funnels & retention.</p>
+                </div>
+                <div class="card"><i class="ri-megaphone-line"></i>
+                    <h3>Digital Marketing</h3>
+                    <p>Meta/Google ads, content & analytics.</p>
+                </div>
+                <div class="card"><i class="ri-briefcase-line"></i>
+                    <h3>Freelancing</h3>
+                    <p>Profiles, gigs, proposals & client success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enrollment Form -->
+    <section class="section" id="enroll">
+        <div class="wrap form-wrap">
+            <div class="form-side">
+                <span class="badge"><i class="ri-sparkling-2-line"></i> Limited Seats</span>
+                <h3>Secure Your Spot</h3>
+                <p class="lead">Fill the form — details will be emailed to Kamran.</p>
+                <ul style="margin:16px 0 0; padding-left:18px; color:var(--muted)">
+                    <li>Live sessions + practical assignments</li>
+                    <li>Lifetime community access</li>
+                    <li>Certificate on completion</li>
+                </ul>
+                <p style="margin:0 0 8px; font-weight:bold; font-size:18px;">
+                    Course Fee: <span style="text-decoration:line-through; color:gray;">15,000 PKR</span>
+                    <span style="color:green;">10,000 PKR</span> (after 5k discount)
+                </p>
+            </div>
+
+            <div class="form-side" id="contact">
+                <form action="https://formspree.io/f/mblkkedo" method="POST" id="form">
+                    <div class="row">
+                        <div class="control">
+                            <label for="name">Full Name</label>
+                            <input class="input" id="name" name="name" type="text" placeholder="Kamran Ali" required />
+                        </div>
+                        <div class="control">
+                            <label for="phone">Phone / WhatsApp</label>
+                            <input class="input" id="phone" name="phone" type="tel" placeholder="0300‑0000000"
+                                required />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="control">
+                            <label for="email">Email</label>
+                            <input class="input" id="email" name="email" type="email" placeholder="you@example.com"
+                                required />
+                        </div>
+                        <div class="control">
+                            <label for="course">Select Course</label>
+                            <select id="course" name="course" required>
+                                <option value="" disabled selected>Choose one</option>
+                                <option>Amazon</option>
+                                <option>eBay</option>
+                                <option>Walmart</option>
+                                <option>Shopify</option>
+                                <option>TikTok Shop</option>
+                                <option>Network Marketing</option>
+                                <option>Digital Marketing</option>
+                                <option>Freelancing</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="control">
+                        <label for="message">Message (optional)</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Tell us your goals…"></textarea>
+                    </div>
+                    <input type="hidden" name="_subject" value="New Enrollment — Elite Academy" />
+                    <button class="submit" type="submit"><i class="ri-send-plane-2-line"></i> Submit
+                        Application</button>
+                    <p class="note"><i class="ri-lock-2-line"></i> We respect your privacy. By submitting, you agree to
+                        be contacted about your enrollment.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap" id="contact">
+            © <span id="year"></span> Kamran Ali — All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Animations (GSAP) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script>
+        // Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Smooth reveal animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from('.brand, .links a, .cta', { y: -20, opacity: 0, duration: .8, stagger: .08 });
+
+        gsap.from('.eyebrow', { opacity: 0, y: 8, duration: .7, delay: .1 });
+        gsap.from('h1', { opacity: 0, y: 10, duration: .9, delay: .15 });
+        gsap.from('.lead', { opacity: 0, y: 10, duration: .9, delay: .22 });
+        gsap.from('.hero-cta .btn-primary, .hero-cta .btn-ghost', { opacity: 0, y: 10, duration: .8, delay: .3, stagger: .07 });
+        gsap.from('.mock', { opacity: 0, y: 20, duration: 1, delay: .25 });
+
+        gsap.utils.toArray('.card').forEach((el, i) => {
+            gsap.from(el, {
+                scrollTrigger: { trigger: el, start: 'top 85%' },
+                y: 24, opacity: 0, duration: .6, delay: i * .03
+            });
+        });
+
+        gsap.from('#enroll .form-side', {
+            scrollTrigger: { trigger: '#enroll', start: 'top 70%' },
+            y: 24, opacity: 0, duration: .8, stagger: .15
+        });
+
+        // Slight parallax on hero image
+        const mock = document.querySelector('.mock');
+        window.addEventListener('mousemove', (e) => {
+            const rect = mock.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2; const cy = rect.top + rect.height / 2;
+            const dx = (e.clientX - cx) / rect.width; const dy = (e.clientY - cy) / rect.height;
+            mock.style.transform = `translateY(${dy * 8}px) translateX(${dx * 8}px)`;
+        });
+
+        // Form UX: prevent double submit
+        const form = document.getElementById('form');
+        form.addEventListener('submit', () => {
+            const btn = form.querySelector('button[type="submit"]');
+            btn.disabled = true; btn.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Sending…';
+            setTimeout(() => { btn.disabled = false; btn.innerHTML = '<i class="ri-send-plane-2-line"></i> Submit Application'; }, 6000);
+        });
+    </script>
+</body>
+
+</html>
